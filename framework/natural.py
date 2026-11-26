@@ -8,7 +8,8 @@ is what the three independent coders support:
     dispute on grounds not checkable   -> surface
     dispute on checkable or split grounds -> no reference; the loop's response is listed, not scored
 
-Writes benchmark/outputs/v1/natural_loop.csv.   Run: python -m framework.natural
+Writes benchmark/outputs/v1/natural_loop.csv.   Run: python -m framework.natural   (--recalibrated: the secondary
+analysis with cross-validated dispute thresholds, DATA_RULES 26 Nov 2026 -> natural_loop_recalibrated.csv)
 """
 from __future__ import annotations
 
@@ -38,7 +39,7 @@ def reference(r) -> str:
 
 
 def one(r: dict) -> dict:
-    out = {"episode_id": r["episode_id"], "fired": bool(r["p_contestation_jev"] >= T_DISPUTE or r["p_request_jev"] >= T_REQUEST),
+    out = {"episode_id": r["episode_id"], "fired": bool(r["p_contestation_jev"] >= r.get("t_dispute", T_DISPUTE) or r["p_request_jev"] >= T_REQUEST),
            "kind": "", "p_kind": None, "verdict": "", "action": "none"}
     if not out["fired"]:
         return out
@@ -60,8 +61,11 @@ def one(r: dict) -> dict:
     return dict(out, verdict=status, action=RESPONSE_OF[status])
 
 
-def main() -> pd.DataFrame:
+def main(recalibrated: bool = False) -> pd.DataFrame:
+    """recalibrated: use the cross-validated dispute thresholds of benchmark/recalibrate.py (secondary analysis)."""
     lab = pd.read_csv(ROOT / "data" / "labels_258.csv", keep_default_na=False)
+    if recalibrated:
+        lab = lab.merge(pd.read_csv(ROOT / "benchmark" / "outputs" / "recalibrated_thresholds.csv")[["episode_id", "t_dispute_cv"]].rename(columns={"t_dispute_cv": "t_dispute"}), on="episode_id")
     eps = pd.read_csv(ROOT / "data" / "episodes_to_label.csv", keep_default_na=False)
     T = lab[lab.standing == "test"].merge(eps[["episode_id", "text_pl", "text_en", "context_pl", "context_en"]], on="episode_id")
     for c in ("p_contestation_jev", "p_request_jev"):
@@ -72,12 +76,12 @@ def main() -> pd.DataFrame:
     R = T[["episode_id", "sample_batch", "participant_group", "explanation_format", "contestation", "request", "grounds_coarse", "reference",
            "p_contestation_jev", "p_request_jev", "text_en"]].merge(R, on="episode_id")
     OUT.mkdir(parents=True, exist_ok=True)
-    R.to_csv(OUT / "natural_loop.csv", index=False)
+    R.to_csv(OUT / ("natural_loop_recalibrated.csv" if recalibrated else "natural_loop.csv"), index=False)
     return R
 
 
 if __name__ == "__main__":
-    R = main()
+    R = main(recalibrated="--recalibrated" in sys.argv)
     S = R[R.reference != ""]
     print("episodes", len(R), "| with a reference", len(S), "| appropriate response", round((S.action == S.reference).mean(), 3))
     print(pd.crosstab(R.reference.replace("", "(dispute, checkable or split grounds)"), R.action, margins=True).to_string())

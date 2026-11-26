@@ -1,0 +1,9 @@
+{
+ "chosen": "Jev 1.14",
+ "thresholds": {
+  "Jev 1.14": 0.17,
+  "gpt-4.1": 0.5,
+  "claude-sonnet-4.5": 0.05,
+  "gemini-2.5-pro": 0.5
+ }
+}

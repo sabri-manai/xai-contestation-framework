@@ -38,6 +38,7 @@ With the cache restored, every step runs without a new model call.
 | test labels on the 258 (three independent coders), reliability | `python benchmark/labels_258.py` | `data/labels_258.csv`, `benchmark/outputs/labels_258_summary.md` |
 | Detect on the 258, one run | `python benchmark/jev_258.py` | `benchmark/outputs/jev_258_v12.csv` |
 | detection baselines | `../detecting-contestation-xai/.venv/bin/python benchmark/detect_baselines.py` | `benchmark/outputs/detect_258.md` |
+| secondary: larger models as detectors (chosen on gold); cross-validated threshold | `python benchmark/detect_stronger.py`; `python benchmark/recalibrate.py`; `python -m framework.natural --recalibrated` | `benchmark/outputs/detect_stronger.md`, `recalibrate.md`, `v1/natural_loop_recalibrated.csv` |
 | bank: predicted vs measured, six settings | `python -m framework.bank` | `data/v1/bank.csv`, `data/v1/log_*.csv` |
 | scenes and turns, with truth | `python -m framework.scenes` | `data/v1/scenes.json`, `data/v1/turns.csv` |
 | wording of the turns, checked | `python -m framework.texts dev` then `test` | `data/v1/turns_dev.csv`, `turns_test.csv` |

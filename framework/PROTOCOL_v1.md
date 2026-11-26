@@ -119,4 +119,9 @@ a model tier for the slides; any change to code or prompts after seeing test sco
   error during writing counts as a failed attempt, so a few of the 50 dropped test turns may be network losses.
 - 26 Nov, reporting: the "numbers without a source" check counts rounded percentages and differences computed by
   an assistant as unsupported, so it overstates; it is kept in `test_report.md` and not used in the paper.
+- 26 Nov, two secondary analyses on the natural episodes, each under a dated rule in `data/DATA_RULES.md` written
+  before it was run, and reported next to the pre-specified results: (i) three larger language models as
+  detectors, with the detector chosen on gold (Jev stayed); (ii) the dispute threshold re-set by the standing rule
+  inside a five-fold cross-validation over participants, and the natural loop rerun once with it
+  (`natural_loop_recalibrated.csv`). The benchmark results are untouched.
 - Nothing else. The test split was run once: `benchmark/outputs/v1/test_*.{csv,md,json,log}`.

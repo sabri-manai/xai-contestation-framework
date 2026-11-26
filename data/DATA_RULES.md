@@ -214,3 +214,24 @@ below; it is not chosen by eye.
   all episodes, same questions and thresholds as fixed on gold on 29 Oct, so that one run on one text version
   backs every detection number (`benchmark/outputs/jev_258_v12.csv`). The 3 Nov block run is kept as a
   repeat for run-to-run variance.
+- 2026-11-26: **A stronger detector, chosen on gold (added after the first natural-loop run was seen).** The run of
+  Detect with Jev on the 258 and the natural-loop run built on it stay as reported. Because most of that loop's
+  errors are false alarms of Detect, one further detector comparison is made, under this rule written before any
+  of the new models is scored: candidates are Jev (as run) and gpt-4.1, claude-sonnet-4.5 and gemini-2.5-pro, each
+  given the coding-guide prompt already used for gpt-4o-mini, unchanged. On the 70 evaluated gold episodes the
+  candidate with the highest AUC on the dispute gate is chosen (ties: Jev, then the cheaper model); its dispute
+  threshold is set by the standing rule (lowest threshold with precision >= 0.75 on gold); its request threshold
+  is 0.5. All candidates are then scored once on the 258 and all are shown; the chosen one replaces Jev in Detect
+  for one second natural-loop run. Nothing is chosen on the 258. Both natural-loop runs are reported, the second
+  labelled as added afterwards. `benchmark/detect_stronger.py`.
+- 2026-11-26: Outcome of the entry above: on gold Jev has the highest AUC (0.78; the three language models 0.69-0.70),
+  so by the rule Jev stays the detector and no second natural-loop run with another model is made
+  (`benchmark/outputs/detect_stronger.md`).
+- 2026-11-26: **Cross-validated recalibration of the dispute threshold (secondary analysis, added after the
+  pre-specified results were seen).** The threshold 0.17 was fixed on gold, which differs from the 258 in text
+  version, unit and base rate. To estimate what a threshold set on in-domain labels would give, without choosing
+  anything on the episodes it is scored on: the five folds by participant of `splits.csv` (fixed 29 Oct); for each
+  fold the standing rule (lowest threshold with precision >= 0.75) is applied to the test-standing episodes of the
+  other four folds and the resulting threshold is used on the held-out fold. The request threshold stays 0.5.
+  Reported next to, never instead of, the pre-specified operating point; the natural loop is rerun once with these
+  thresholds. Written before the thresholds or their scores were computed. `benchmark/recalibrate.py`.
