@@ -84,11 +84,24 @@ def _cache(kind: str) -> Cache:
         return _CACHES[kind]
 
 
+_POOL = None
+
+
+def _post_once(url: str, body: dict, timeout: int):
+    return requests.post(url, headers=_headers(), json=body, timeout=timeout)
+
+
 def _post(url: str, body: dict, tries: int = 5, timeout: int = 90) -> dict:
+    """POST with retries. Each attempt also has a hard wall-clock limit: a provider that keeps a connection alive
+    without answering would otherwise block a worker for good."""
+    global _POOL
+    if _POOL is None:
+        from concurrent.futures import ThreadPoolExecutor
+        _POOL = ThreadPoolExecutor(max_workers=128)
     for attempt in range(tries):
         try:
-            r = requests.post(url, headers=_headers(), json=body, timeout=timeout)
-        except requests.RequestException:
+            r = _POOL.submit(_post_once, url, body, timeout).result(timeout=timeout + 60)
+        except Exception:
             if attempt == tries - 1:
                 raise
             time.sleep(2 ** (attempt + 1)); continue

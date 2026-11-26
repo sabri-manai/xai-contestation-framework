@@ -114,4 +114,9 @@ a model tier for the slides; any change to code or prompts after seeing test sco
 
 ## 7. Log of post-freeze changes
 
-(empty)
+- 26 Nov, `api.py`: every model call got a hard wall-clock limit. The first attempt to write the test texts stalled
+  when the machine slept; it was stopped and resumed from the cache. No prompt or setting changed. A provider
+  error during writing counts as a failed attempt, so a few of the 50 dropped test turns may be network losses.
+- 26 Nov, reporting: the "numbers without a source" check counts rounded percentages and differences computed by
+  an assistant as unsupported, so it overstates; it is kept in `test_report.md` and not used in the paper.
+- Nothing else. The test split was run once: `benchmark/outputs/v1/test_*.{csv,md,json,log}`.
