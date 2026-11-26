@@ -27,6 +27,7 @@ OUT = ROOT / "benchmark" / "outputs"
 
 # app code -> letter. A, B, C as in reliability_block.ipynb and the 3 Nov DATA_RULES entries.
 CODERS = {"c_433b209090": "A", "c_bf6244ebdc": "B", "c_01534ba437": "C", "c_b59a2c33e1": "D"}
+IND = "BCD"   # independent coders (DATA_RULES 25 Nov 2026): A is an author and does not enter any majority
 CURRENT_TEXT_FROM = "2026-10-31 10:40:00"  # UTC; cleaned sentence-unit text pushed
 GATES = ["is_contestation", "explanation_request"]
 DIMS = ["presence", "target", "interaction_act", "grounds", "expected_response"]
@@ -173,7 +174,7 @@ def aggregate(lat: pd.DataFrame, eps: pd.DataFrame, order: pd.DataFrame, splits:
              "queue_pos": int(order.loc[ep, "queue_pos"]),
              "fold": splits.get(meta.transcript_id, np.nan),
              "transcript_unclear": str(meta.transcript_unclear) == "True"}
-        present = [c for c in letters if wide["is_contestation"].loc[ep, c] not in ("", None)
+        present = [c for c in IND if wide["is_contestation"].loc[ep, c] not in ("", None)
                    and wide["is_contestation"].loc[ep, c] == wide["is_contestation"].loc[ep, c]]
         r["n_coders"] = len(present)
         r["coders"] = "".join(present)
@@ -219,13 +220,10 @@ def aggregate(lat: pd.DataFrame, eps: pd.DataFrame, order: pd.DataFrame, splits:
         else:
             st = "test"
         r["standing"] = st
-        # Jev probabilities: block from the current-text run, rest from silver (raw text)
+        # Jev probabilities: one run on the current text of every episode (benchmark/jev_258.py, 25 Nov 2026)
         if ep in jev_block.index:
             r["p_contestation_jev"], r["p_request_jev"], r["jev_source"] = (
-                jev_block.loc[ep, "p_contestation"], jev_block.loc[ep, "p_request"], "block_v12")
-        elif ep in silver.index:
-            r["p_contestation_jev"], r["p_request_jev"], r["jev_source"] = (
-                silver.loc[ep, "p_contestation"], silver.loc[ep, "p_request"], "silver_raw_text")
+                jev_block.loc[ep, "p_contestation"], jev_block.loc[ep, "p_request"], "jev_258_v12")
         else:
             r["p_contestation_jev"], r["p_request_jev"], r["jev_source"] = np.nan, np.nan, ""
         rows.append(r)
@@ -251,7 +249,7 @@ def main() -> None:
     order = pd.read_csv(ROOT / "data" / "queue_order.csv")
     splits = pd.read_csv(ROOT / "data" / "splits.csv").set_index("transcript_id")["fold"].to_dict()
     silver = pd.read_csv(ROOT / "data" / "silver_250.csv").set_index("episode_id")
-    jev_block = pd.read_csv(OUT / "jev_block_v12.csv").set_index("episode_id")
+    jev_block = pd.read_csv(OUT / "jev_258_v12.csv").set_index("episode_id")
 
     raw = load_raw()
     human = export_human_labels(raw, order)
@@ -266,9 +264,8 @@ def main() -> None:
         inb = L[L.episode_id.isin(block_ids)]
         crow.append({"coder": letter, "app_code": code, "episodes_labelled": len(L),
                      "block_labelled": len(inb), "block_on_current_text": int(inb.on_current_text.sum()),
-                     # 3 Nov rule as applied then: full block coded independently; A's 6 pre-cleaning
-                     # block labels (31 Oct, 07:38-10:40) were reported as a subset, not a disqualifier
-                     "headline_coder": bool(len(inb) == 100),
+                     # DATA_RULES 25 Nov: only coders who are not authors enter majorities and reliability
+                     "independent": letter in IND, "headline_coder": letter in IND,
                      "first_label_utc": L.created_at.min(), "last_label_utc": L.created_at.max(),
                      "median_s_per_episode": round(L.time_spent_s.median(), 1)})
     coders = pd.DataFrame(crow)
@@ -284,19 +281,19 @@ def main() -> None:
     notes = lat.pivot(index="episode_id", columns="coder", values="notes").add_prefix("notes_")
     adj = adj.merge(notes, left_on="episode_id", right_index=True, how="left")
     keep = (["episode_id", "block", "participant_group", "explanation_format", "coders"]
-            + [f"is_contestation_{c}" for c in "ABCD"] + [f"explanation_request_{c}" for c in "ABCD"]
-            + ["contestation_votes", "request_votes"] + [f"target_{c}" for c in "ABCD"]
-            + [f"grounds_{c}" for c in "ABCD"] + [c for c in adj.columns if c.startswith("notes_")]
+            + [f"is_contestation_{c}" for c in IND] + [f"explanation_request_{c}" for c in IND]
+            + ["contestation_votes", "request_votes"] + [f"target_{c}" for c in IND]
+            + [f"grounds_{c}" for c in IND] + [c for c in adj.columns if c.startswith("notes_")]
             + ["text_pl", "text_en", "context_en"])
     adj[keep].to_csv(ROOT / "data" / "adjudication_queue_258.csv", index=False)
 
     # ---------------- report
-    L = ["# Labels on the 258: four coders, aggregated test labels (12 Nov 2026)", "",
-         "Rules: `data/DATA_RULES.md`, 2026-11-12 entries, fixed before this was run. Output of "
+    L = ["# Labels on the 258: three independent coders (B, C, D), aggregated test labels (25 Nov 2026)", "",
+         "Rules: `data/DATA_RULES.md`, 2026-11-12 and 2026-11-25 entries, fixed before this was run. Output of "
          "`benchmark/labels_258.py`.", "", "## 1. Coders and coverage", "", md_table(coders), "",
-         "Coder A labelled 6 block episodes between 07:38 and 10:40 UTC on 31 Oct, before the cleaned "
-         "sentence-unit text was pushed; as on 3 Nov, A stays a headline coder and those 6 labels are "
-         "reported, not dropped. Agreement figures below use every latest label on the block.", ""]
+         "Coder A is an author of the paper. A's labels are kept in the release but enter no majority, "
+         "reliability figure or test label (DATA_RULES, 25 Nov 2026). Agreement figures below use the latest "
+         "label of coders B, C and D on the block.", ""]
     cov = pd.crosstab(agg.n_coders, agg.block)
     L += ["Episodes by number of coders and block:", "", md_table(cov.reset_index()), ""]
     st = pd.crosstab(agg.standing, agg.block, margins=True)
@@ -304,41 +301,41 @@ def main() -> None:
 
     # reliability on the block, four coders, current text
     blk = agg[agg.block == "reliability_100"].set_index("episode_id")
-    L += ["## 2. Reliability on the block (100 episodes, 4 coders, all on current text)", ""]
+    L += ["## 2. Reliability on the block (100 episodes, 3 independent coders, all on current text)", ""]
     rel = []
     for g, short in [("is_contestation", "contestation"), ("explanation_request", "request")]:
-        T = blk[[f"{g}_{c}" for c in "ABCD"]].replace("", np.nan)
-        T.columns = list("ABCD")
+        T = blk[[f"{g}_{c}" for c in IND]].replace("", np.nan)
+        T.columns = list(IND)
         full = T.dropna()
         mat = np.array([[(r == "yes").sum(), (r == "no").sum()] for _, r in full.iterrows()])
         for name, ids in [("block", full.index), ("flagged", full.index[blk.loc[full.index, "sample_batch"] == "flagged"]),
                           ("random_unflagged", full.index[blk.loc[full.index, "sample_batch"] == "random_unflagged"])]:
             sub = full.loc[ids]
             m = np.array([[(r == "yes").sum(), (r == "no").sum()] for _, r in sub.iterrows()])
-            rel.append({"gate": short, "set": name, "n": len(sub), "Fleiss κ (4)": round(fleiss_kappa(m), 2),
+            rel.append({"gate": short, "set": name, "n": len(sub), "Fleiss κ": round(fleiss_kappa(m), 2),
                         "Krippendorff α": round(krippendorff_alpha(sub), 2),
                         "unanimous": round((sub.nunique(axis=1) == 1).mean(), 2),
-                        "yes rate A/B/C/D": "/".join(f"{(sub[c] == 'yes').mean():.2f}" for c in "ABCD")})
+                        "yes rate " + "/".join(IND): "/".join(f"{(sub[c] == 'yes').mean():.2f}" for c in IND)})
     # any push-back
     def _pb(c):
         a, b = blk[f"is_contestation_{c}"], blk[f"explanation_request_{c}"]
         return pd.Series(np.where((a == "yes") | (b == "yes"), "yes", "no"), index=blk.index, dtype=object).where(b != "", None)
-    PB = pd.DataFrame({c: _pb(c) for c in "ABCD"}, index=blk.index).dropna()
+    PB = pd.DataFrame({c: _pb(c) for c in IND}, index=blk.index).dropna()
     m = np.array([[(r == "yes").sum(), (r == "no").sum()] for _, r in PB.iterrows()])
-    rel.append({"gate": "any push-back", "set": "block", "n": len(PB), "Fleiss κ (4)": round(fleiss_kappa(m), 2),
+    rel.append({"gate": "any push-back", "set": "block", "n": len(PB), "Fleiss κ": round(fleiss_kappa(m), 2),
                 "Krippendorff α": round(krippendorff_alpha(PB), 2), "unanimous": round((PB.nunique(axis=1) == 1).mean(), 2),
-                "yes rate A/B/C/D": "/".join(f"{(PB[c] == 'yes').mean():.2f}" for c in "ABCD")})
+                "yes rate " + "/".join(IND): "/".join(f"{(PB[c] == 'yes').mean():.2f}" for c in IND)})
     L += [md_table(pd.DataFrame(rel)), ""]
     L += ["Pairwise Cohen κ on the block:", ""]
     pw = []
     for g, short in [("is_contestation", "contestation"), ("explanation_request", "request")]:
-        T = blk[[f"{g}_{c}" for c in "ABCD"]].replace("", np.nan); T.columns = list("ABCD")
+        T = blk[[f"{g}_{c}" for c in IND]].replace("", np.nan); T.columns = list(IND)
         p = pairwise(T); p.insert(0, "gate", short); pw.append(p)
     L += [md_table(pd.concat(pw)), ""]
     # three-rater reference (A, B, C) on the same block, for continuity with 3 Nov
-    T = blk[[f"is_contestation_{c}" for c in "ABC"]].replace("", np.nan).dropna()
+    T = blk[[f"is_contestation_{c}" for c in "ABCD"]].replace("", np.nan).dropna()
     m3 = np.array([[(r == "yes").sum(), (r == "no").sum()] for _, r in T.iterrows()])
-    L += [f"Reference: three-rater (A, B, C) Fleiss κ on contestation = {fleiss_kappa(m3):.2f} (3 Nov: 0.48).", ""]
+    L += [f"Sensitivity (not used): four coders including author-coder A, Fleiss κ on contestation = {fleiss_kappa(m3):.2f}.", ""]
 
     # coarse dimensions among coders who said yes (block + all)
     L += ["## 3. Structure dimensions (coders who said contestation = yes), three levels", "",
@@ -352,7 +349,7 @@ def main() -> None:
                 if level != "fine" and mp is None:
                     row[f"α {level}"] = ""; continue
                 T = pd.DataFrame({c: (sub[f"{d}_{c}"] if mp is None else sub[f"{d}_{c}"].map(mp)).astype(object)
-                                  .where(sub[f"is_contestation_{c}"] == "yes", None) for c in "ABCD"}, index=sub.index)
+                                  .where(sub[f"is_contestation_{c}"] == "yes", None) for c in IND}, index=sub.index)
                 T = T.replace("", None); T = T[T.notna().sum(axis=1) >= 2]
                 row["n (≥2 yes-coders)"] = len(T)
                 row[f"α {level}"] = round(krippendorff_alpha(T), 2)
@@ -366,7 +363,7 @@ def main() -> None:
     for rel in RELATIONS:
         (ad, av), = rel["if"].items(); (cd_, cv), = rel["then"].items()
         row = {"if": f"{ad} = {av}", "then": f"{cd_} ∈ {cv}", "endorsed": rel["endorsed"]}
-        for c in "ABCD":
+        for c in IND:
             Lc = lat[(lat.coder == c) & (lat.is_contestation == "yes") & (lat[ad] == av)]
             row[c] = f"{(Lc[cd_].isin(cv)).mean():.2f} (n={len(Lc)})" if len(Lc) else "—"
         rr.append(row)
@@ -398,22 +395,31 @@ def main() -> None:
 
     # Jev vs aggregated
     L += ["## 5. Jev (Detect) against the aggregated test labels, thresholds fixed on gold (reporting only)", "",
-          "Caveat: tied episodes (`adjudicate`) are absent from these rows by the aggregation rule, and they "
-          "are the hardest cases, so these figures are optimistic until the adjudication is done; the "
-          "block-majority figure of 3 Nov (three coders, ties broken by majority, AUC 0.88) is the "
-          "conservative reference.", ""]
+          "One Jev run on the current text of all 258 episodes (`jev_258_v12.csv`). The flagged sample was drawn from "
+          "lines a keyword filter marked, so it is enriched; the random sample was drawn from the other lines and is "
+          "the estimate of what the detector meets in use. Tied episodes are outside the test labels; the last rows "
+          "count every tie as yes and as no, which bounds what adjudication could change.", ""]
+
+    def row(name, s, g, p, t, y):
+        pr = (s[p] >= t).astype(int)
+        tp = int((y & pr).sum()); fp = int((~y.astype(bool) & pr.astype(bool)).sum()); fn = int((y.astype(bool) & ~pr.astype(bool)).sum())
+        return {"set": name, "gate": g, "n": len(s), "yes": int(y.sum()),
+                "AUC": round(roc_auc_score(y, s[p]), 2) if y.nunique() > 1 else np.nan,
+                "threshold": t, "flags": int(pr.sum()), "precision": round(tp / max(tp + fp, 1), 2),
+                "recall": round(tp / max(tp + fn, 1), 2), "κ": round(cohen_kappa_score(y, pr), 2)}
+
     jr = []
-    for name, sub in [("block (current text run)", tst[tst.jev_source == "block_v12"]),
-                      ("rest (silver, raw text; lower bound)", tst[tst.jev_source == "silver_raw_text"]),
-                      ("all test-standing", tst[tst.jev_source != ""])]:
+    for name, sub in [("flagged sample", tst[tst.sample_batch == "flagged"]),
+                      ("random sample", tst[tst.sample_batch != "flagged"]),
+                      ("all test-standing", tst)]:
         for g, p, t in [("contestation", "p_contestation_jev", T_C), ("request", "p_request_jev", T_R)]:
-            s = sub.dropna(subset=[p])
-            y = (s[g] == "yes").astype(int); pr = (s[p] >= t).astype(int)
-            tp = int((y & pr).sum()); fp = int((~y.astype(bool) & pr.astype(bool)).sum()); fn = int((y.astype(bool) & ~pr.astype(bool)).sum())
-            jr.append({"set": name, "gate": g, "n": len(s), "yes": int(y.sum()),
-                       "AUC": round(roc_auc_score(y, s[p]), 2) if y.nunique() > 1 else np.nan,
-                       "threshold": t, "precision": round(tp / max(tp + fp, 1), 2), "recall": round(tp / max(tp + fn, 1), 2),
-                       "κ": round(cohen_kappa_score(y, pr), 2)})
+            s_ = sub.dropna(subset=[p])
+            jr.append(row(name, s_, g, p, t, (s_[g] == "yes").astype(int)))
+    wt = agg[agg.standing.isin(["test", "adjudicate"])].dropna(subset=["p_contestation_jev"])
+    for name, tie in [("test + ties counted yes", 1), ("test + ties counted no", 0)]:
+        for g, p, t, st in [("contestation", "p_contestation_jev", T_C, "contestation_status"), ("request", "p_request_jev", T_R, "request_status")]:
+            y = pd.Series(np.where(wt[st] == "split", tie, (wt[g] == "yes").astype(int)), index=wt.index)
+            jr.append(row(name, wt, g, p, t, y))
     L += [md_table(pd.DataFrame(jr)), ""]
     L += ["## 6. Files", "",
           "- `data/labels_258.csv`: one row per episode, per-coder gates and dimensions, majority labels, "

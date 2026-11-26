@@ -168,3 +168,21 @@ def total_cost(kind: str) -> float:
         except (TypeError, ValueError):
             pass
     return tot
+
+
+def chat_message(model: str, messages: list[dict], tools: list[dict] | None = None, max_tokens: int = 600,
+                 temperature: float = 0.0, repeat: int = 0, cache_kind: str = "chat_tools") -> dict:
+    """One chat-completions call that returns the assistant message as is (content and tool calls)."""
+    body = {"model": model, "messages": messages, "max_tokens": max_tokens, "temperature": temperature}
+    if tools:
+        body["tools"] = tools
+    c = _cache(cache_kind)
+    k = c.key_of(body, salt=f"r{repeat}")
+    hit = c.get(k)
+    if hit is not None:
+        return hit
+    res = _post(CHAT_URL, body)
+    m = res["choices"][0]["message"]
+    out = {"content": m.get("content") or "", "tool_calls": m.get("tool_calls") or [], "usage": res.get("usage", {}), "model": res.get("model", model)}
+    c.put(k, body, out, {"repeat": repeat})
+    return out

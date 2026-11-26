@@ -1,0 +1,99 @@
+{
+ "noise_floor": 0.02,
+ "glossary": {
+  "Review budget": "the share of items with the highest anomaly scores that a person inspects by hand; 0.30 means the top 30%",
+  "Training fraction": "the share of the available good images used to build the model",
+  "Coreset sampling ratio": "the share of image patches kept in the model's memory; smaller is faster and lighter, at some cost in sensitivity",
+  "Training-rows share": "the share of the available training rows the model is fitted on",
+  "Feature share": "the share of the input features the model is allowed to use",
+  "Labelled share": "the share of training rows whose labels are used; the rest are treated as unlabelled",
+  "Quality": "the F1 score on validation data: the balance of how many true cases are found and how many flagged cases are true",
+  "Predicted quality": "the quality a surrogate model expects for a configuration from earlier trials, before it is actually trained"
+ },
+ "settings": {
+  "mvtec": {
+   "task": "visual anomaly detection on MVTec AD (PatchCore)",
+   "family": "inspection",
+   "controls": {
+    "c1": "Review budget",
+    "c2": "Training fraction",
+    "c3": "Coreset sampling ratio"
+   },
+   "extras": {
+    "x1": "Backbone",
+    "x2": "Image size"
+   },
+   "log_trials": 9976
+  },
+  "proditec": {
+   "task": "visual inspection of pharmaceutical tablets (Proditec, PatchCore)",
+   "family": "inspection",
+   "controls": {
+    "c1": "Review budget",
+    "c2": "Training fraction",
+    "c3": "Coreset sampling ratio"
+   },
+   "extras": {
+    "x1": "Backbone",
+    "x2": "Image size"
+   },
+   "log_trials": 2999
+  },
+  "adult": {
+   "task": "income classification on Adult (XGBoost)",
+   "family": "tabular",
+   "controls": {
+    "c1": "Training-rows share",
+    "c2": "Feature share",
+    "c3": "Labelled share"
+   },
+   "extras": {
+    "x1": "Max depth",
+    "x2": "Trees"
+   },
+   "log_trials": 8934
+  },
+  "breast_cancer": {
+   "task": "tumour classification on Breast Cancer (XGBoost)",
+   "family": "tabular",
+   "controls": {
+    "c1": "Training-rows share",
+    "c2": "Feature share",
+    "c3": "Labelled share"
+   },
+   "extras": {
+    "x1": "Max depth",
+    "x2": "Trees"
+   },
+   "log_trials": 5622
+  },
+  "phishing": {
+   "task": "phishing-site detection (XGBoost)",
+   "family": "tabular",
+   "controls": {
+    "c1": "Training-rows share",
+    "c2": "Feature share",
+    "c3": "Labelled share"
+   },
+   "extras": {
+    "x1": "Max depth",
+    "x2": "Trees"
+   },
+   "log_trials": 3585
+  },
+  "bank_marketing": {
+   "task": "subscription prediction on Bank Marketing (XGBoost)",
+   "family": "tabular",
+   "controls": {
+    "c1": "Training-rows share",
+    "c2": "Feature share",
+    "c3": "Labelled share"
+   },
+   "extras": {
+    "x1": "Max depth",
+    "x2": "Trees"
+   },
+   "log_trials": 5625
+  }
+ }
+}

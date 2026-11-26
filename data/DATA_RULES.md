@@ -197,3 +197,20 @@ below; it is not chosen by eye.
   they are checked as per-coder consistency rates and reported as such. Reliability is reported at
   all three levels (fine, coarse, merged) whatever the values; the merged level is post-hoc with
   respect to the labels but was proposed by the coders themselves, not chosen from the numbers.
+- 2026-11-25: **Independent coders only.** Coder A is an author of the Phase 2 paper. From this date every
+  label, reliability figure and test set in Phase 2 uses the three coders who are not authors (B, C, D).
+  Coder A's labels stay in `human_labels.csv` and in the per-coder columns of `labels_258.csv` for
+  transparency and are reported once as a sensitivity line (four-coder Fleiss kappa); they do not enter a
+  majority, a gold response or a headline number. Aggregation rule unchanged (12 Nov): unanimous or
+  majority -> test label; two coders who disagree -> adjudicate (excluded); one coder -> single (separate).
+  Written before the three-coder majorities, reliability or any detector score were computed.
+- 2026-11-25: **Benchmark v0 retired to a development role.** `partB_pairs.csv` / `partC_cfxhpo.csv` and every
+  result computed on them (12 Nov) are not reported: an audit (`_private/audit_2026-11-25.md`) showed that
+  their validity labels did not require the system to be wrong, that truth and verifier shared code, and
+  that Understand had been adjusted on the same items. They moved to `data/v0/` and `benchmark/outputs/v0/`.
+  Benchmark v1 and its evaluation follow `framework/PROTOCOL_v1.md`, frozen and committed before the v1
+  test texts were generated.
+- 2026-11-25: Detection on the 258 is re-run once with Jev on the current (cleaned, sentence-unit) text for
+  all episodes, same questions and thresholds as fixed on gold on 29 Oct, so that one run on one text version
+  backs every detection number (`benchmark/outputs/jev_258_v12.csv`). The 3 Nov block run is kept as a
+  repeat for run-to-run variance.
