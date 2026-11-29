@@ -50,6 +50,8 @@ With the cache restored, every step runs without a new model call.
 | secondary, post hoc: a direct route for requests and a graded response, from stored outputs (no model call) | `python benchmark/remedies.py` | `benchmark/outputs/v1/remedies.md` |
 | the systems table rounded once from unrounded values (same bootstrap and seed as the report) | `python benchmark/systems_table_unrounded.py` | printed |
 | secondary, post hoc: each system scored against the response its own evidence calls for, from stored outputs (no model call) | `python benchmark/evidence_relative.py` | `benchmark/outputs/v1/evidence_relative.md` |
+| secondary, post hoc: the assistants' results by judge, and a sheet for a human check of the judges (no model call) | `python benchmark/judge_sensitivity.py` | `benchmark/outputs/v1/judge_sensitivity.md`, `judge_check_sample.csv` |
+| added after the test run: assistants with a forced check, development split then test split | `python -m framework.baselines_forced dev`, then `test` | `benchmark/outputs/v1/test_assistants_forced.csv`, `test_forced.md` |
 | second-round reliability for the three coders who are not authors (for the Phase 1 paper) | `python benchmark/reliability_independent.py` | `benchmark/outputs/reliability_independent.md` |
 | tables and figures of the paper | `jupyter nbconvert --execute --inplace results.ipynb --ExecutePreprocessor.kernel_name=xai-phase1` | `paper/figures/` (local) |
 

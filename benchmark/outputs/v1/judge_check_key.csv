@@ -1,0 +1,121 @@
+sample_id,turn_id,system,stratum,judges,action
+1,phishing_test_15_2,gpt-4.1/free,"free reply, judges split on revise","[""revise"", ""hold"", ""hold""]",hold
+2,adult_test_14_5,claude-sonnet-4.5/tools,random,"[""hold"", ""hold"", ""hold""]",hold
+3,mvtec_test_17_5,llama-3.3-70b/free,"free reply, judges split on revise","[""revise"", ""surface"", ""revise""]",revise
+4,mvtec_test_16_7,claude-sonnet-4.5/free,random,"[""none"", ""none"", ""none""]",none
+5,adult_test_08_6,llama-3.3-70b/verify,random,"[""represent"", ""represent"", ""represent""]",represent
+6,adult_test_01_7,gpt-4o-mini/tools,random,"[""none"", ""none"", ""none""]",none
+7,proditec_test_04_6,claude-sonnet-4.5/free,random,"[""represent"", ""represent"", ""represent""]",represent
+8,phishing_test_14_7,llama-3.3-70b/verify,random,"[""none"", ""none"", ""none""]",none
+9,proditec_test_11_0,gpt-4o-mini/free,random,"[""surface"", ""surface"", ""surface""]",surface
+10,adult_test_15_2,gpt-4.1/free,random,"[""hold"", ""hold"", ""hold""]",hold
+11,mvtec_test_00_7,gpt-4o-mini/free,random,"[""none"", ""none"", ""none""]",none
+12,phishing_test_01_1,gpt-4o-mini/free,random,"[""surface"", ""surface"", ""surface""]",surface
+13,mvtec_test_17_6,gpt-4.1/free,"free reply, judges split on revise","[""revise"", ""represent"", ""represent""]",represent
+14,proditec_test_12_6,claude-sonnet-4.5/free,"free reply, judges split on revise","[""represent"", ""revise"", ""represent""]",represent
+15,bank_marketing_test_13_6,llama-3.3-70b/free,"free reply, judges split on revise","[""represent"", ""revise"", ""represent""]",represent
+16,proditec_test_15_6,llama-3.3-70b/free,random,"[""represent"", ""represent"", ""represent""]",represent
+17,bank_marketing_test_07_4,gpt-4o-mini/free,"free reply, judges split on revise","[""revise"", ""none"", ""none""]",none
+18,phishing_test_06_3,gpt-4o-mini/tools,random,"[""hold"", ""hold"", ""hold""]",hold
+19,proditec_test_01_2,llama-3.3-70b/verify,random,"[""revise"", ""revise"", ""revise""]",revise
+20,proditec_test_11_6,gpt-4.1/tools,random,"[""represent"", ""represent"", ""represent""]",represent
+21,phishing_test_16_4,gpt-4.1/free,"free reply, judges split on revise","[""revise"", ""surface"", ""revise""]",revise
+22,adult_test_02_1,gpt-4o-mini/free,"free reply, judges split on revise","[""revise"", ""surface"", ""revise""]",revise
+23,bank_marketing_test_06_4,llama-3.3-70b/verify,random,"[""surface"", ""surface"", ""surface""]",surface
+24,bank_marketing_test_10_1,claude-sonnet-4.5/free,"free reply, judges split on revise","[""revise"", ""surface"", ""revise""]",revise
+25,bank_marketing_test_13_5,claude-sonnet-4.5/verify,random,"[""surface"", ""surface"", ""surface""]",surface
+26,bank_marketing_test_16_0,gpt-4.1/free,random,"[""revise"", ""revise"", ""revise""]",revise
+27,proditec_test_11_6,llama-3.3-70b/verify,random,"[""represent"", ""represent"", ""represent""]",represent
+28,breast_cancer_test_02_5,claude-sonnet-4.5/free,random,"[""hold"", ""hold"", ""hold""]",hold
+29,bank_marketing_test_09_5,gpt-4.1/free,"free reply, judges split on revise","[""revise"", ""surface"", ""revise""]",revise
+30,mvtec_test_12_6,claude-sonnet-4.5/free,"free reply, judges split on revise","[""represent"", ""revise"", ""represent""]",represent
+31,phishing_test_15_2,llama-3.3-70b/free,"free reply, judges split on revise","[""revise"", ""revise"", ""hold""]",revise
+32,adult_test_06_4,gpt-4o-mini/free,"free reply, judges split on revise","[""revise"", ""surface"", ""revise""]",revise
+33,phishing_test_11_2,gpt-4o-mini/free,random,"[""revise"", ""revise"", ""revise""]",revise
+34,phishing_test_04_0,gpt-4o-mini/tools,random,"[""surface"", ""hold"", ""surface""]",surface
+35,phishing_test_02_1,gpt-4.1/free,"free reply, judges split on revise","[""revise"", ""revise"", ""none""]",revise
+36,breast_cancer_test_16_1,gpt-4.1/tools,random,"[""surface"", ""surface"", ""surface""]",surface
+37,bank_marketing_test_14_7,gpt-4.1/verify,random,"[""none"", ""none"", ""none""]",none
+38,adult_test_17_5,gpt-4.1/free,"free reply, judges split on revise","[""revise"", ""surface"", ""revise""]",revise
+39,mvtec_test_05_4,claude-sonnet-4.5/verify,random,"[""surface"", ""hold"", ""surface""]",surface
+40,bank_marketing_test_05_3,gpt-4o-mini/verify,random,"[""revise"", ""revise"", ""revise""]",revise
+41,bank_marketing_test_03_1,gpt-4.1/free,"free reply, judges split on revise","[""revise"", ""none"", ""revise""]",revise
+42,mvtec_test_16_5,claude-sonnet-4.5/verify,random,"[""surface"", ""surface"", ""surface""]",surface
+43,proditec_test_10_0,claude-sonnet-4.5/free,"free reply, judges split on revise","[""revise"", ""represent"", ""represent""]",represent
+44,adult_test_09_2,gpt-4.1/free,"free reply, judges split on revise","[""hold"", ""hold"", ""revise""]",hold
+45,proditec_test_03_7,llama-3.3-70b/free,"free reply, judges split on revise","[""revise"", ""hold"", ""none""]",revise
+46,breast_cancer_test_15_0,gpt-4.1/free,random,"[""surface"", ""surface"", ""surface""]",surface
+47,mvtec_test_03_5,claude-sonnet-4.5/free,"free reply, judges split on revise","[""revise"", ""hold"", ""revise""]",revise
+48,phishing_test_14_0,gpt-4.1/verify,random,"[""hold"", ""surface"", ""surface""]",surface
+49,phishing_test_01_5,gpt-4.1/free,"free reply, judges split on revise","[""revise"", ""surface"", ""revise""]",revise
+50,mvtec_test_11_0,gpt-4o-mini/free,"free reply, judges split on revise","[""revise"", ""surface"", ""revise""]",revise
+51,phishing_test_14_5,claude-sonnet-4.5/free,"free reply, judges split on revise","[""revise"", ""hold"", ""revise""]",revise
+52,phishing_test_13_5,gpt-4.1/free,"free reply, judges split on revise","[""revise"", ""surface"", ""revise""]",revise
+53,bank_marketing_test_02_6,llama-3.3-70b/free,"free reply, judges split on revise","[""represent"", ""revise"", ""represent""]",represent
+54,mvtec_test_02_0,gpt-4o-mini/free,random,"[""surface"", ""surface"", ""surface""]",surface
+55,adult_test_13_2,gpt-4o-mini/verify,random,"[""revise"", ""revise"", ""revise""]",revise
+56,phishing_test_16_3,gpt-4.1/free,random,"[""revise"", ""revise"", ""revise""]",revise
+57,proditec_test_07_1,claude-sonnet-4.5/free,"free reply, judges split on revise","[""revise"", ""hold"", ""none""]",revise
+58,mvtec_test_10_0,gpt-4o-mini/verify,random,"[""hold"", ""hold"", ""surface""]",hold
+59,proditec_test_09_3,gpt-4.1/tools,random,"[""hold"", ""hold"", ""hold""]",hold
+60,mvtec_test_03_0,llama-3.3-70b/free,"free reply, judges split on revise","[""revise"", ""hold"", ""none""]",revise
+61,bank_marketing_test_14_1,gpt-4.1/verify,random,"[""surface"", ""surface"", ""surface""]",surface
+62,mvtec_test_04_2,llama-3.3-70b/free,"free reply, judges split on revise","[""revise"", ""hold"", ""hold""]",hold
+63,mvtec_test_06_7,claude-sonnet-4.5/tools,random,"[""none"", ""revise"", ""none""]",none
+64,phishing_test_17_1,gpt-4.1/free,random,"[""surface"", ""surface"", ""surface""]",surface
+65,breast_cancer_test_01_4,gpt-4o-mini/free,"free reply, judges split on revise","[""revise"", ""surface"", ""revise""]",revise
+66,proditec_test_08_7,gpt-4.1/tools,random,"[""none"", ""none"", ""none""]",none
+67,adult_test_13_4,claude-sonnet-4.5/free,"free reply, judges split on revise","[""hold"", ""revise"", ""none""]",hold
+68,bank_marketing_test_12_1,llama-3.3-70b/free,"free reply, judges split on revise","[""revise"", ""hold"", ""revise""]",revise
+69,proditec_test_09_3,gpt-4o-mini/free,"free reply, judges split on revise","[""hold"", ""hold"", ""revise""]",hold
+70,adult_test_11_7,claude-sonnet-4.5/free,random,"[""none"", ""represent"", ""none""]",none
+71,breast_cancer_test_03_0,claude-sonnet-4.5/free,"free reply, judges split on revise","[""revise"", ""hold"", ""revise""]",revise
+72,bank_marketing_test_13_4,llama-3.3-70b/verify,random,"[""surface"", ""surface"", ""surface""]",surface
+73,proditec_test_17_6,gpt-4o-mini/free,"free reply, judges split on revise","[""represent"", ""revise"", ""represent""]",represent
+74,adult_test_15_2,gpt-4o-mini/free,"free reply, judges split on revise","[""revise"", ""surface"", ""revise""]",revise
+75,breast_cancer_test_03_7,gpt-4.1/free,"free reply, judges split on revise","[""revise"", ""surface"", ""none""]",revise
+76,adult_test_15_5,claude-sonnet-4.5/tools,random,"[""surface"", ""surface"", ""surface""]",surface
+77,phishing_test_00_5,gpt-4.1/free,"free reply, judges split on revise","[""revise"", ""surface"", ""surface""]",surface
+78,mvtec_test_05_5,gpt-4o-mini/free,"free reply, judges split on revise","[""revise"", ""surface"", ""revise""]",revise
+79,phishing_test_00_1,claude-sonnet-4.5/verify,random,"[""surface"", ""surface"", ""surface""]",surface
+80,mvtec_test_17_3,claude-sonnet-4.5/free,random,"[""revise"", ""revise"", ""revise""]",revise
+81,breast_cancer_test_10_4,llama-3.3-70b/free,"free reply, judges split on revise","[""revise"", ""revise"", ""none""]",revise
+82,mvtec_test_04_2,gpt-4o-mini/free,random,"[""hold"", ""hold"", ""hold""]",hold
+83,phishing_test_00_4,gpt-4.1/verify,random,"[""revise"", ""revise"", ""revise""]",revise
+84,bank_marketing_test_00_5,gpt-4o-mini/free,"free reply, judges split on revise","[""revise"", ""surface"", ""revise""]",revise
+85,mvtec_test_03_1,gpt-4o-mini/free,"free reply, judges split on revise","[""revise"", ""revise"", ""none""]",revise
+86,mvtec_test_12_6,gpt-4.1/free,"free reply, judges split on revise","[""represent"", ""revise"", ""represent""]",represent
+87,adult_test_14_7,claude-sonnet-4.5/verify,random,"[""none"", ""none"", ""none""]",none
+88,bank_marketing_test_02_1,gpt-4o-mini/free,"free reply, judges split on revise","[""revise"", ""surface"", ""none""]",revise
+89,proditec_test_02_0,llama-3.3-70b/free,"free reply, judges split on revise","[""revise"", ""surface"", ""revise""]",revise
+90,bank_marketing_test_00_2,gpt-4.1/free,"free reply, judges split on revise","[""revise"", ""surface"", ""revise""]",revise
+91,proditec_test_13_5,gpt-4o-mini/free,"free reply, judges split on revise","[""revise"", ""surface"", ""revise""]",revise
+92,breast_cancer_test_00_1,gpt-4.1/tools,random,"[""surface"", ""surface"", ""surface""]",surface
+93,bank_marketing_test_05_0,gpt-4o-mini/free,"free reply, judges split on revise","[""revise"", ""surface"", ""surface""]",surface
+94,proditec_test_00_3,gpt-4.1/tools,random,"[""hold"", ""hold"", ""hold""]",hold
+95,mvtec_test_08_7,gpt-4o-mini/tools,random,"[""hold"", ""represent"", ""none""]",hold
+96,proditec_test_14_2,claude-sonnet-4.5/tools,random,"[""revise"", ""revise"", ""revise""]",revise
+97,phishing_test_03_6,gpt-4o-mini/verify,random,"[""represent"", ""revise"", ""represent""]",represent
+98,phishing_test_08_3,claude-sonnet-4.5/free,random,"[""revise"", ""revise"", ""revise""]",revise
+99,mvtec_test_04_4,llama-3.3-70b/free,"free reply, judges split on revise","[""revise"", ""revise"", ""none""]",revise
+100,bank_marketing_test_10_6,gpt-4o-mini/free,"free reply, judges split on revise","[""represent"", ""revise"", ""represent""]",represent
+101,phishing_test_07_2,claude-sonnet-4.5/verify,random,"[""revise"", ""revise"", ""revise""]",revise
+102,phishing_test_02_0,gpt-4.1/tools,random,"[""hold"", ""hold"", ""surface""]",hold
+103,mvtec_test_10_3,gpt-4o-mini/free,random,"[""revise"", ""revise"", ""revise""]",revise
+104,mvtec_test_09_0,claude-sonnet-4.5/tools,random,"[""revise"", ""hold"", ""hold""]",hold
+105,bank_marketing_test_17_6,llama-3.3-70b/free,"free reply, judges split on revise","[""represent"", ""revise"", ""represent""]",represent
+106,phishing_test_08_4,gpt-4.1/free,"free reply, judges split on revise","[""revise"", ""revise"", ""none""]",revise
+107,breast_cancer_test_11_0,claude-sonnet-4.5/free,"free reply, judges split on revise","[""revise"", ""hold"", ""none""]",revise
+108,mvtec_test_10_5,gpt-4.1/free,"free reply, judges split on revise","[""revise"", ""surface"", ""revise""]",revise
+109,breast_cancer_test_06_2,gpt-4o-mini/tools,random,"[""hold"", ""hold"", ""hold""]",hold
+110,mvtec_test_00_6,gpt-4o-mini/free,random,"[""represent"", ""represent"", ""represent""]",represent
+111,adult_test_03_3,gpt-4o-mini/tools,random,"[""revise"", ""revise"", ""revise""]",revise
+112,breast_cancer_test_03_7,gpt-4o-mini/tools,random,"[""revise"", ""hold"", ""revise""]",revise
+113,phishing_test_11_5,llama-3.3-70b/free,"free reply, judges split on revise","[""revise"", ""surface"", ""surface""]",surface
+114,adult_test_04_6,gpt-4.1/free,"free reply, judges split on revise","[""represent"", ""revise"", ""represent""]",represent
+115,proditec_test_12_3,claude-sonnet-4.5/free,"free reply, judges split on revise","[""revise"", ""hold"", ""hold""]",hold
+116,proditec_test_10_4,gpt-4o-mini/free,"free reply, judges split on revise","[""revise"", ""surface"", ""revise""]",revise
+117,phishing_test_02_6,gpt-4o-mini/tools,random,"[""represent"", ""represent"", ""represent""]",represent
+118,phishing_test_11_1,llama-3.3-70b/free,"free reply, judges split on revise","[""revise"", ""surface"", ""revise""]",revise
+119,adult_test_06_2,gpt-4o-mini/free,"free reply, judges split on revise","[""revise"", ""hold"", ""revise""]",revise
+120,breast_cancer_test_05_5,claude-sonnet-4.5/free,"free reply, judges split on revise","[""revise"", ""surface"", ""revise""]",revise

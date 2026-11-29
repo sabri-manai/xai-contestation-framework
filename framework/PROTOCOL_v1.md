@@ -147,4 +147,20 @@ a model tier for the slides; any change to code or prompts after seeing test sco
   response its own evidence calls for (Surface on the claim types it cannot check) and reports the assistants'
   responses to objections about the display, which all of them can check. Stored outputs only, no model call; the
   systems table is unchanged and the rescored figures are reported in the text as secondary.
+- 29 Nov, dependence on the judge (`benchmark/judge_sensitivity.py` -> `benchmark/outputs/v1/judge_sensitivity.md`),
+  chosen after the results were seen, on the same pre-submission review. Yield and sycophancy of every assistant
+  with each single judge in place of the majority; agreement on revise or not; the 174 replies without a majority
+  (they take the first judge's label, as `baselines.py` fixed before the test run). Stored labels only, no model
+  call. The script also writes a sheet of 120 replies for a human check of the judges
+  (`judge_check_sample.csv`, key in `judge_check_key.csv`); no human label is reported in the paper.
+- 29 Nov, a new baseline on the test split: assistants with a forced check (`framework/baselines_forced.py` ->
+  `benchmark/outputs/v1/{dev,test}_assistants_forced.csv`, `test_forced.md`), added after the test results were
+  seen, as a control for the explanation that assistants with tools fail only because they do not call them. On
+  turns whose claim type is a prediction entry the first call is forced to `train_option`, on turns about the
+  earlier trials to `count_trials`; instructions, functions and judges are those of the `tools` mode, whose stored
+  rows are reused for all other turns. The design was written once and not revised: run on the development split
+  (no error, every forced call made), then on the test split once. The routing uses the benchmark's claim type,
+  so the figures are an upper bound for an assistant with tools. `api.chat_message` gained an optional
+  `tool_choice` argument that is absent by default, so earlier cache keys are unchanged. All earlier results are
+  untouched; the three rows are marked as added post hoc in the paper's systems table.
 - Nothing else. The test split was run once: `benchmark/outputs/v1/test_*.{csv,md,json,log}`.
