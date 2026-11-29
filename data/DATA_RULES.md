@@ -235,3 +235,22 @@ below; it is not chosen by eye.
   other four folds and the resulting threshold is used on the held-out fold. The request threshold stays 0.5.
   Reported next to, never instead of, the pre-specified operating point; the natural loop is rerun once with these
   thresholds. Written before the thresholds or their scores were computed. `benchmark/recalibrate.py`.
+- 2026-11-29: **Post-hoc check of two proposed remedies (secondary analysis; no model call, nothing rerun).** The
+  discussion of the paper (draft of 28 Nov) proposes a direct route for explanation requests and a response graded
+  by the detector's probability. Both were worded there before being evaluated. So that they are not left as bare
+  proposals, each is computed once from the stored outputs under the rule below, written before any of these
+  numbers was computed, and reported whatever it gives (`benchmark/remedies.py`).
+  (i) *Request route.* A turn on which the request detector is at or above its threshold (0.5) and the objection
+  detector is below the threshold in force (0.17 in the pre-specified run; the fold's cross-validated threshold in
+  the recalibrated run) is answered with Re-present, without the claim selection. Every other turn keeps the
+  response it received. Scored against the same references as before on the natural episodes, and also applied to
+  the loop's turns of the benchmark test split, to see whether the route costs anything where the loop works.
+  (ii) *Graded response.* Counts only, no score: a flag raised by the objection detector alone with a probability
+  below 0.5 (the value already named in the paper) would receive a marker next to the output instead of a response.
+  Reported: how many of the loop's responses in each group of episodes, and in each class of the test split, would
+  become a marker, the unnecessary ones and the appropriate ones alike.
+  (iii) The number of the loop's claim-type errors on the test split that confuse the two prediction entries
+  (too high / misses the minimum) is counted, as a description.
+  Status: both rules were formulated after the errors on these same episodes had been seen, so the figures are an
+  optimistic estimate of what the remedies give on new data; they are reported as such, next to and never instead
+  of the pre-specified results. No threshold or rule is varied; nothing is selected from the outcome.

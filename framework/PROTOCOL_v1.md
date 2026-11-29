@@ -124,4 +124,27 @@ a model tier for the slides; any change to code or prompts after seeing test sco
   detectors, with the detector chosen on gold (Jev stayed); (ii) the dispute threshold re-set by the standing rule
   inside a five-fold cross-validation over participants, and the natural loop rerun once with it
   (`natural_loop_recalibrated.csv`). The benchmark results are untouched.
+- 28 Nov, a descriptive error analysis (`benchmark/diagnose.py` -> `benchmark/outputs/v1/diagnosis.md`): how often Detect
+  fires per class on the test split, and where the false alarms and the missed requests on the natural episodes come
+  from (which detector, its probability, the sampling stratum, coder agreement, the claim type chosen). It reads the
+  outputs of the runs above, reruns nothing and chooses nothing. In the paper the discrimination and cost columns were
+  dropped from the tables for readability; they remain in `test_report.md`.
+- 29 Nov, a post-hoc check of two remedies named in the paper's discussion (`benchmark/remedies.py` ->
+  `benchmark/outputs/v1/remedies.md`), under a rule written in `data/DATA_RULES.md` before it was computed: a direct
+  route to Re-present for turns on which only the request detector fires, scored on the natural episodes and applied
+  to the loop's test turns (no response changes there); and counts of the responses that a marker for low-probability
+  flags would replace. It also counts the claim-type confusions among the loop's 20 test errors. Stored outputs only,
+  no model call; reported as secondary and optimistic, next to the pre-specified results.
+- 29 Nov, rounding: `report.py` rounds every value to three decimals and the tables then print two, so a few
+  printed values are rounded twice (the loop's accuracy, 794 of 814 = 0.9754, prints as 0.97). The pipeline and its
+  outputs are left as run. The paper's systems table is rounded once from the unrounded values, obtained by repeating
+  the same bootstrap with the same seed (`benchmark/systems_table_unrounded.py`; it reproduces every stored three-decimal value); nine cells differ in the
+  last digit from `test_report.md`, and the text gives the loop's accuracy as 97.5%.
+- 29 Nov, evidence-relative rescoring (`benchmark/evidence_relative.py` -> `benchmark/outputs/v1/evidence_relative.md`),
+  chosen after the results were seen, on a pre-submission review of the paper. The benchmark's correct response
+  assumes the loop's evidence (display, log, measurement). Assistants without tools hold only the display, and the
+  loop without its measurement source holds the display and the log, so the script scores each system against the
+  response its own evidence calls for (Surface on the claim types it cannot check) and reports the assistants'
+  responses to objections about the display, which all of them can check. Stored outputs only, no model call; the
+  systems table is unchanged and the rescored figures are reported in the text as secondary.
 - Nothing else. The test split was run once: `benchmark/outputs/v1/test_*.{csv,md,json,log}`.

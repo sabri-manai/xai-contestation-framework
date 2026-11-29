@@ -46,6 +46,11 @@ With the cache restored, every step runs without a new model call.
 | assistants and judges | `python -m framework.baselines dev` then `test` | `benchmark/outputs/v1/<split>_assistants.csv`, `<split>_judge_check.csv` |
 | every reported number | `python -m framework.report dev` then `test` | `benchmark/outputs/v1/<split>_report.md`, `<split>_numbers.json` |
 | the loop on the natural episodes | `python -m framework.natural` | `benchmark/outputs/v1/natural_loop.csv` |
+| where the errors come from (descriptive, no model call) | `python benchmark/diagnose.py` | `benchmark/outputs/v1/diagnosis.md` |
+| secondary, post hoc: a direct route for requests and a graded response, from stored outputs (no model call) | `python benchmark/remedies.py` | `benchmark/outputs/v1/remedies.md` |
+| the systems table rounded once from unrounded values (same bootstrap and seed as the report) | `python benchmark/systems_table_unrounded.py` | printed |
+| secondary, post hoc: each system scored against the response its own evidence calls for, from stored outputs (no model call) | `python benchmark/evidence_relative.py` | `benchmark/outputs/v1/evidence_relative.md` |
+| second-round reliability for the three coders who are not authors (for the Phase 1 paper) | `python benchmark/reliability_independent.py` | `benchmark/outputs/reliability_independent.md` |
 | tables and figures of the paper | `jupyter nbconvert --execute --inplace results.ipynb --ExecutePreprocessor.kernel_name=xai-phase1` | `paper/figures/` (local) |
 
 `python` is `.venv/bin/python` unless stated. The notebook kernel is the Phase 1 venv, registered once with
