@@ -1,6 +1,6 @@
-# Curbing Sycophancy Under Objection
+# Sycophancy Under Objection
 
-Code, data and evidence for *Curbing Sycophancy Under Objection by Verifying User Claims in LLM-Assisted Hyperparameter Optimisation*
+Code, data and evidence for *Sycophancy Under Objection: Verifying User Claims Before Responding in LLM-Assisted Hyperparameter Optimisation*
 (Manai, Bobek, Nalepa, Asadi, Nowé; Jagiellonian University and Vrije Universiteit Brussel). When a user objects to what an AI system told
 them, the system should revise if it can check that the user is right, hold and show the evidence if it can
 check that the user is wrong, and leave the point open, visibly, if it cannot check. This repository builds
